@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
 import { supabase } from "@/lib/supabase";
+import { traduzirErroIA } from "@/lib/erroIA";
 import type {
   CanalComunicacao,
   ComunicacaoDemanda,
@@ -110,7 +111,11 @@ export function useGerarMensagemCliente() {
     },
     onError: (err) => {
       const m = err.message || "";
-      if (m.includes("Nenhum retorno")) {
+      // Primeiro: o JSON da API pode conter "403" por acaso (request_id).
+      const erroIA = traduzirErroIA(m);
+      if (erroIA) {
+        toast.error(erroIA);
+      } else if (m.includes("Nenhum retorno")) {
         toast.error("Registre o parecer na aba Retornos antes de gerar a mensagem");
       } else if (m.includes("permissão") || m.includes("403")) {
         toast.error("Você não tem permissão para comunicar o cliente");

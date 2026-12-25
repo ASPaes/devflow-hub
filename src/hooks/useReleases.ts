@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/lib/supabase";
+import { traduzirErroIA } from "@/lib/erroIA";
 import type { Release, ReleasePublicada, RetornoRelease } from "@/types/release";
 import { mensagemDoErro } from "@/hooks/useComunicacaoDemanda";
 
@@ -137,7 +138,8 @@ export function useGerarResumoReleaseIA() {
       }
       return { titulo: data.titulo as string, resumo: data.resumo as string };
     },
-    onError: (err) => toast.error(`Erro ao gerar resumo da release: ${err.message}`),
+    onError: (err) =>
+      toast.error(traduzirErroIA(err.message) ?? `Erro ao gerar resumo da release: ${err.message}`),
   });
 }
 

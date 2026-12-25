@@ -579,6 +579,7 @@ function DetalheTabs({
       </TabsContent>
       <TabsContent value="releases" className="mt-4" id="release-tab-section">
         <ReleaseTab
+          key={demandaId}
           demandaId={demandaId}
           demandaTipo={demandaTipo}
           incluirRelease={incluirRelease}

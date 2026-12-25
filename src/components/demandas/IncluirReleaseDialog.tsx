@@ -35,8 +35,13 @@ export function IncluirReleaseDialog({
       const r1 = await marcar.mutateAsync({ demandaId: demanda.id, incluir: true });
       console.log("[ReleaseFlow] 2. marcar OK", r1);
       console.log("[ReleaseFlow] 3. chamando IA");
-      const ia = await gerarIA.mutateAsync({ demandaId: demanda.id });
-      console.log("[ReleaseFlow] 4. IA retornou", ia);
+      // A demanda já está marcada: se a IA falhar, segue para a aba Releases para
+      // escrever à mão. Resumo vazio não publica, então ninguém pula a revisão.
+      const ia = await gerarIA.mutateAsync({ demandaId: demanda.id }).catch((err) => {
+        console.error("[ReleaseFlow] IA falhou, seguindo para texto manual:", err);
+        return { titulo: demanda.titulo.slice(0, 120), resumo: "" };
+      });
+      console.log("[ReleaseFlow] 4. texto inicial", ia);
       // CHAMA onConcluido PRIMEIRO (com dados ainda válidos), DEPOIS fecha modal
       onConcluido?.({ tituloIA: ia.titulo, resumoIA: ia.resumo });
       onOpenChange(false);

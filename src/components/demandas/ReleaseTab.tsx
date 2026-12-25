@@ -64,8 +64,10 @@ export function ReleaseTab({
       setTitulo(release.titulo);
       setResumo(release.resumo);
     } else {
-      setTitulo(tituloInicial ?? "");
-      setResumo(resumoInicial ?? "");
+      // Os iniciais são consumidos da URL no mount; quando release/tipos terminam
+      // de carregar este effect roda de novo e não pode apagar o texto.
+      setTitulo((atual) => tituloInicial || atual);
+      setResumo((atual) => resumoInicial || atual);
       const tipoMatch = tipos.find((t) => t.codigo === demandaTipo);
       setTipoId(tipoMatch?.id ?? tipos[0]?.id ?? "");
     }
