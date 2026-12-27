@@ -47,3 +47,8 @@ verify_jwt = true
 # do usuário. A function confere que é admin antes de abrir conexão.
 [functions.testar-conta-email]
 verify_jwt = true
+
+# Chamada pelo GitHub Actions do DoctorSaaS SEM JWT do Supabase: a auth é o token
+# OIDC do próprio GitHub, conferido na function (só a main de lá).
+[functions.sincronizar-modulos]
+verify_jwt = false
