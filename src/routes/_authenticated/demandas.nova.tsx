@@ -129,8 +129,24 @@ function NovaDemandaPage() {
     }
     try {
       const tipoCodigo = tipos.find((t) => t.id === input.tipo_id)?.codigo ?? "";
-      await createDemanda.mutateAsync({ input, tipoCodigo, anexos, userId: user.id });
-      navigate({ to: "/" });
+      const { demanda } = await createDemanda.mutateAsync({
+        input,
+        tipoCodigo,
+        anexos,
+        userId: user.id,
+      });
+      // Quase sempre há algo a fazer logo após abrir (vincular dev, iniciar o
+      // tempo), então cai direto na demanda. O replace tira o formulário do
+      // histórico: "voltar" leva à tela de onde a pessoa veio.
+      if (demanda.codigo) {
+        navigate({
+          to: "/demandas/$codigo",
+          params: { codigo: demanda.codigo },
+          replace: true,
+        });
+      } else {
+        navigate({ to: "/demandas" });
+      }
     } catch (err) {
       const msg = (err as { message?: string })?.message ?? "";
       if (msg.includes("não pertence à empresa")) {
