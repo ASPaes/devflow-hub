@@ -1,5 +1,13 @@
 const SP_TZ = "America/Sao_Paulo";
 
+/**
+ * Dia de hoje (yyyy-mm-dd) em São Paulo. Não usar toISOString() para isso:
+ * ele é UTC e, a partir das 21h, já devolve o dia seguinte.
+ */
+export function hojeSP(agora: Date = new Date()): string {
+  return agora.toLocaleDateString("sv-SE", { timeZone: SP_TZ });
+}
+
 export function formatDateTimeSP(iso: string | null | undefined): string {
   if (!iso) return "—";
   return new Date(iso).toLocaleString("pt-BR", {

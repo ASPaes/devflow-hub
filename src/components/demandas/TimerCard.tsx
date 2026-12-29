@@ -27,7 +27,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { formatDataLogPT } from "@/lib/format";
+import { formatDataLogPT, hojeSP } from "@/lib/format";
 import {
   HoraMinutoInput,
   formatHMFromSegundos,
@@ -373,9 +373,7 @@ function LancamentoManualForm({
   const isPending = inserir.isPending || atualizar.isPending;
   const modo: "criar" | "editar" = logExistente ? "editar" : "criar";
 
-  const hojeIso = () => new Date().toISOString().slice(0, 10);
-
-  const [data, setData] = React.useState<string>(hojeIso());
+  const [data, setData] = React.useState<string>(() => hojeSP());
   const [horasDecimal, setHorasDecimal] = React.useState<number>(0);
 
   React.useEffect(() => {
@@ -384,7 +382,7 @@ function LancamentoManualForm({
         setData(logExistente.data);
         setHorasDecimal(logExistente.segundos / 3600);
       } else {
-        setData(hojeIso());
+        setData(hojeSP());
         setHorasDecimal(0);
       }
     }
@@ -426,7 +424,7 @@ function LancamentoManualForm({
               type="date"
               value={data}
               onChange={(e) => setData(e.target.value)}
-              max={new Date().toISOString().slice(0, 10)}
+              max={hojeSP()}
               disabled={modo === "editar"}
             />
             {modo === "editar" && (

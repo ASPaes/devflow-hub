@@ -34,7 +34,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { cn, initials } from "@/lib/utils";
-import { formatDateTimeSP } from "@/lib/format";
+import { formatDateTimeSP, hojeSP } from "@/lib/format";
 import {
   formatLocalDate,
   parseLocalDate,
@@ -472,7 +472,7 @@ function DeadlinePicker({ value, disabled, onChange }: DeadlinePickerProps) {
   const [draft, setDraft] = React.useState(value ?? "");
   React.useEffect(() => setDraft(value ?? ""), [value]);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = hojeSP();
   const overdue = value && value < today;
 
   const commit = () => {
